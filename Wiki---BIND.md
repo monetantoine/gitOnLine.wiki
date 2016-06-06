@@ -31,11 +31,11 @@
 
      -  mkdir db.wt10.ephec-ti.be
 
-   ### On entre dans le fichier :
+   On entre dans le fichier :
 
       - vim db.wt10.ephec-ti.be
    
-   ###La configuration :
+##La configuration :
 
 zone "wt10.ephec-ti.be" IN {
            type master ;
@@ -43,7 +43,7 @@ zone "wt10.ephec-ti.be" IN {
 
 };
 
-##Configuration du fichier etc/bind/db.wt10.ephec-ti.be
+##Configuration du fichier etc/bind/db.wt10.ephec-ti.be :
 
 - $TTL    604800
 
