@@ -1,9 +1,9 @@
 #Intro:
 
-##1) Tout d’abord nous avons créés 2 fichiers dans /Home :
+##1)Tout d’abord nous avons créés 2 fichiers dans /Home :
 
-    - Dimitri : Contiendra tous nos containers. 
-    - Github : Contiendra tous les doubles des config pour notre compte  Git hub. 
+    -Dimitri : Contiendra tous nos containers. 
+    -Github : Contiendra tous les doubles des config pour notre compte  Git hub. 
 
 ###Lien pour mettre ses fichiers de config sur git hub : 
 
