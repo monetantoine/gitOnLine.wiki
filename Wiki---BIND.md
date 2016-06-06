@@ -3,7 +3,7 @@
 ##1) Tout d’abord nous avons créés 2 fichiers dans /Home :
 
     -Dimitri : Contiendra tous nos containers. 
-    -Git hub : Contiendra tous les doubles des config pour notre compte  Git hub. 
+    -Github : Contiendra tous les doubles des config pour notre compte  Git hub. 
 
 ###Lien pour mettre ses fichiers de config sur git hub : 
 
@@ -13,37 +13,46 @@
 
     -mkdir bind 
 
-##3) Ce fichier contiendra un DockerFile : run.sh 
- 
-    - vim run.sh
+##4) creation du container. 
 
-##4) Dans ce DockerFile on va y mettre notre config pour la création de notre container. 
 
-    -Mettre le fichier run.sh
-    -Volume c’est pour les dossiers de partages avec github.
-    -sameersbn/bind est l’image sur laquelle nous allons baser notre container.
-    -p sont les ports d’accès au container.
 
-##5) Maintenant on va lui donner des droits 
 
-                    - cd ..
-                    - chmod +x run.sh
 
-##6) Il reste plus qu’a executer le script.
+Configue du fichier etc/bind/named.conf.local
 
-                   - ./run.sh
+creation du fichier 
+      mkdir db.wt10.ephec-ti.be
+   on entre dans le fichier 
+      vim db.wt10.ephec-ti.be
+   La configue
+zone "wt10.ephec-ti.be" IN {
+           type master ;
+           file "/etc/bind/db.wt10.ephec-ti.be";
 
-##7) Une fois le container créer, il faut configurer notre serveur DNS. Pour cela l’image choisie, prend en compte Webmin qui lui est une interface de configuration DNS.
+};
+Configue du fichier etc/bind/db.wt10.ephec-ti.be
 
-    - Accès a votre serveur Dns : https://51.255.42.57:10000/
-    - Login : par Defaut root.
-    - Password : celui mit dans  le Dockerfile de bind.
+$TTL    604800
 
-###Les configurations pour notre réseau :
+@                       IN      SOA     ns.wt10.ephec-ti.be     admin.wt10.ephec-ti.be (
+                        3       ;Serial
+                        6048800 ;Refresh
+                        86400   ;Retry
+                        2419200 ;Expire
+                        604800  ; Negative Cache TTL
+        )
+;
 
-    - ns             	   IN      A       51.255.42.57  
-    - mx            	   IN      A       51.255.42.57  
-    - www                  IN      A       51.255.42.57  
-    - b2b                  IN      A       51.255.42.57  
-    - intranet             IN      A       51.255.42.57  
+@                       IN      NS              ns.wt10.ephec-ti.be.
+@                       IN      A               51.255.42.57
 
+
+ns                      IN      A       51.255.42.57
+b2b                     IN      A       51.255.40.54
+www                     IN      A       51.255.40.54
+intranet                IN      A       51.255.40.54
+mail                    IN      A       51.255.40.208
+wt10.ephec-ti.be.       IN      MX      10      mail
+Samba                   IN      A       51.255.40.57
+_sip._udp               SRV     0       5060    wt10.ephec-ti.be.
